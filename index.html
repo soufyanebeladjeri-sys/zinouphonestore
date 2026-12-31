@@ -879,6 +879,80 @@
     <button class="pm-order-btn" id="pmOrderBtn">اطلب الآن عبر واتساب</button>
   </div>
 </div>
+<div class="pd-purchase-box">
+  <!-- 1. النسخة -->
+  <div class="pd-variants-label">النسخة (RAM / التخزين)</div>
+  <div class="pd-variants-grid" id="pdVariants">
+    <button type="button" class="pd-variant-btn" onclick="selectVariant(this, '8/128')">8/128</button>
+    <button type="button" class="pd-variant-btn" onclick="selectVariant(this, '8/256')">8/256</button>
+    <button type="button" class="pd-variant-btn" onclick="selectVariant(this, '12/256')">12/256</button>
+    <button type="button" class="pd-variant-btn active" onclick="selectVariant(this, '16/512')">16/512</button>
+  </div>
+
+  <!-- 2 و 3. الكمية وزر السلة -->
+  <div class="pd-actions-row">
+    <div class="pd-qty-box">
+      <button type="button" class="pd-qty-btn" onclick="changePdQty(-1)">-</button>
+      <span class="pd-qty-num" id="pdQtyNum">1</span>
+      <button type="button" class="pd-qty-btn" onclick="changePdQty(1)">+</button>
+    </div>
+
+    <button type="button" class="pd-add-cart-btn" onclick="addCurrentPhoneToCart()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      <span>أضف إلى السلة</span>
+    </button>
+  </div>
+
+  <!-- 4، 5، 6، 7. المزايا (2x2 مثل الصورة 3) -->
+  <div class="pd-features-grid">
+    <!-- 4 -->
+    <div class="pd-feat-card">
+      <div class="pd-feat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+      </div>
+      <div class="pd-feat-text">
+        <h4>توصيل سريع</h4>
+        <p>توصيل لجميع الولايات</p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="pd-feat-card">
+      <div class="pd-feat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+      </div>
+      <div class="pd-feat-text">
+        <h4>منتجات أصلية</h4>
+        <p>ضمان الجودة 100%</p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="pd-feat-card">
+      <div class="pd-feat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+      </div>
+      <div class="pd-feat-text">
+        <h4>دفع آمن</h4>
+        <p>الدفع عند الاستلام</p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="pd-feat-card">
+      <div class="pd-feat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+      </div>
+      <div class="pd-feat-text">
+        <h4>إرجاع سهل</h4>
+        <p>7 أيام للإرجاع</p>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
   function openPhonePage(phone) {
@@ -1300,6 +1374,147 @@ body.light-mode .search-box {
 body.light-mode #searchInput {
   color: #111827 !important;
 }
+/* === قسم النسخة + الكمية + السلة + المزايا === */
+.pd-purchase-box {
+  margin: 18px 0;
+  direction: rtl;
+}
+
+/* 1. مربعات النسخة */
+.pd-variants-label {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.pd-variants-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.pd-variant-btn {
+  background: #1c1c1c;
+  border: 1px solid #383838;
+  color: #fff;
+  padding: 10px 4px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+.pd-variant-btn.active {
+  background: #ffd000;
+  color: #000;
+  border-color: #ffd000;
+}
+
+/* 2 & 3. سطر الكمية وزر السلة */
+.pd-actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.pd-qty-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1c1c1c;
+  border: 1px solid #383838;
+  border-radius: 12px;
+  padding: 4px;
+  height: 48px;
+}
+.pd-qty-btn {
+  background: #2b2b2b;
+  border: none;
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pd-qty-btn:active {
+  background: #ffd000;
+  color: #000;
+}
+.pd-qty-num {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  min-width: 24px;
+  text-align: center;
+}
+.pd-add-cart-btn {
+  background: #ffd000;
+  color: #000;
+  border: none;
+  border-radius: 12px;
+  height: 48px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.15s;
+}
+.pd-add-cart-btn:active {
+  transform: scale(0.97);
+}
+
+/* 4, 5, 6, 7. شبكة المزايا (2x2 مثل الصورة 3) */
+.pd-features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.pd-feat-card {
+  background: #151b26;
+  border: 1px solid #263145;
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pd-feat-icon {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 10px;
+  background: rgba(255, 208, 0, 0.12);
+  color: #ffd000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pd-feat-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.pd-feat-text h4 {
+  margin: 0 0 3px 0;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.pd-feat-text p {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 11px;
+  line-height: 1.3;
+}
 
 </style>
 
@@ -1648,6 +1863,48 @@ document.addEventListener('click', () => {
     menu.classList.remove('show');
   }
 });
+</script>
+<script>
+let selectedPhoneVariant = '16/512';
+let selectedPhoneQty = 1;
+
+// 1. اختيار النسخة (8/128 - 8/256 - 12/256 - 16/512)
+function selectVariant(btn, variant) {
+  document.querySelectorAll('.pd-variant-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedPhoneVariant = variant;
+}
+
+// 2. زيادة ونقصان الكمية (من 1 إلى 10 فقط)
+function changePdQty(delta) {
+  let next = selectedPhoneQty + delta;
+  if (next < 1) next = 1;
+  if (next > 10) next = 10;
+  selectedPhoneQty = next;
+  document.getElementById('pdQtyNum').textContent = selectedPhoneQty;
+}
+
+// 3. إضافة الهاتف إلى السلة وحفظه في localStorage
+function addCurrentPhoneToCart() {
+  const titleEl = document.getElementById('pmName') || document.querySelector('#phoneModal h2, .pd-title');
+  const phoneName = titleEl ? titleEl.textContent.trim() : 'هاتف';
+
+  let cart = JSON.parse(localStorage.getItem('zinou_cart') || '[]');
+  const existing = cart.find(item => item.name === phoneName && item.variant === selectedPhoneVariant);
+
+  if (existing) {
+    existing.qty = Math.min(10, existing.qty + selectedPhoneQty);
+  } else {
+    cart.push({
+      name: phoneName,
+      variant: selectedPhoneVariant,
+      qty: selectedPhoneQty
+    });
+  }
+
+  localStorage.setItem('zinou_cart', JSON.stringify(cart));
+  alert(`تمت إضافة ${phoneName} (${selectedPhoneVariant}) × ${selectedPhoneQty} إلى السلة بنجاح!`);
+}
 </script>
 
 </body>
