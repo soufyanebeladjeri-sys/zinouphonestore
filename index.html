@@ -1014,6 +1014,116 @@
     border-radius: 12px;
     direction: ltr;
   }
+  /* حاوية الصفوف الأربعة المستقلة */
+#popularGrid {
+  display: flex !important;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+/* كل صف يتحرك وحده يميناً ويساراً */
+.popular-row {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.popular-row::-webkit-scrollbar {
+  height: 4px;
+}
+.popular-row::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+
+/* تصغير حجم بطاقة الهاتف والخانات الفارغة */
+.popular-row .product-card,
+.popular-row .empty-slot {
+  flex: 0 0 120px;
+  min-width: 120px;
+  max-width: 120px;
+  scroll-snap-align: start;
+  box-sizing: border-box;
+}
+
+.popular-row .product-card {
+  padding: 8px !important;
+  border-radius: 12px !important;
+}
+.popular-row .product-img {
+  height: 85px !important;
+  width: 100% !important;
+  object-fit: cover !important;
+  border-radius: 8px !important;
+  margin-bottom: 6px !important;
+}
+.popular-row .product-title {
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+  margin-bottom: 3px !important;
+}
+.popular-row .product-sub {
+  font-size: 10px !important;
+  margin-bottom: 4px !important;
+}
+.popular-row .product-price {
+  font-size: 12px !important;
+}
+
+.empty-slot {
+  border: 1.5px dashed #444;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 165px;
+  color: #777;
+  font-size: 11px;
+  gap: 6px;
+  background: #181818;
+  text-align: center;
+  padding: 6px;
+}
+.empty-slot .plus {
+  width: 28px;
+  height: 28px;
+  border: 1.5px dashed #555;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.pagination-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 24px 0;
+}
+.page-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid #444;
+  background: #1e1e1e;
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.page-btn.active {
+  background: #ffd000;
+  color: #000;
+  border-color: #ffd000;
+}
+
 </style>
 
 <div id="contactModal" class="contact-modal-overlay" onclick="if(event.target === this) closeContactModal()">
@@ -1114,40 +1224,64 @@
 
 <script>
 let allPopularCardsHTML = [];
-const ITEMS_PER_PAGE = 20;
+const ROWS_COUNT = 4;     // 4 صفوف
+const ITEMS_PER_ROW = 5;  // 5 خانات في كل صف
+const ITEMS_PER_PAGE = ROWS_COUNT * ITEMS_PER_ROW; // 20 هاتف في كل صفحة
 
 function initPopularPagination() {
   const grid = document.getElementById('popularGrid');
   if (!grid) return;
   allPopularCardsHTML = Array.from(grid.querySelectorAll('.product-card')).map(el => el.outerHTML);
-  renderPopularPage(1);
+  renderPopularPage(1, false); // false حتى لا يتحرك المتصفح عند أول فتح للموقع
 }
 
-function renderPopularPage(pageNum) {
+function renderPopularPage(pageNum, shouldScroll = true) {
   const grid = document.getElementById('popularGrid');
   if (!grid) return;
+
+  // تلوين الزر النشط (1 أو 2 أو 3)
   const buttons = document.querySelectorAll('#popularPagination .page-btn');
   buttons.forEach((btn, idx) => {
     btn.classList.toggle('active', idx + 1 === pageNum);
   });
+
+  // تحديد عناصر الصفحة الحالية
   const start = (pageNum - 1) * ITEMS_PER_PAGE;
   const end = start + ITEMS_PER_PAGE;
   const pageItems = allPopularCardsHTML.slice(start, end);
+
   grid.innerHTML = '';
-  pageItems.forEach(html => {
-    grid.insertAdjacentHTML('beforeend', html);
-  });
-  const remaining = ITEMS_PER_PAGE - pageItems.length;
-  for (let i = 0; i < remaining; i++) {
-    const empty = document.createElement('div');
-    empty.className = 'empty-slot';
-    empty.innerHTML = `<div class="plus">+</div><span>خانة هاتف</span>`;
-    grid.appendChild(empty);
+
+  // إنشاء 4 صفوف مستقلة، كل صف يتحرك وحده
+  for (let r = 0; r < ROWS_COUNT; r++) {
+    const rowDiv = document.createElement('div');
+    rowDiv.className = 'popular-row';
+
+    for (let c = 0; c < ITEMS_PER_ROW; c++) {
+      const idx = r * ITEMS_PER_ROW + c;
+      if (idx < pageItems.length) {
+        rowDiv.insertAdjacentHTML('beforeend', pageItems[idx]);
+      } else {
+        const empty = document.createElement('div');
+        empty.className = 'empty-slot';
+        empty.innerHTML = `<div class="plus">+</div><span>خانة هاتف</span>`;
+        rowDiv.appendChild(empty);
+      }
+    }
+
+    grid.appendChild(rowDiv);
+  }
+
+  // عند الضغط على 1 أو 2 أو 3، يعود المتصفح بسلاسة لأعلى قسم "الكل"
+  if (shouldScroll) {
+    const topTarget = grid.previousElementSibling || grid;
+    topTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }
 
 window.addEventListener('DOMContentLoaded', initPopularPagination);
 </script>
+
 
 
 </body>
