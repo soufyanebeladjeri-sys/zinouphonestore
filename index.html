@@ -2148,111 +2148,10 @@ window.addCurrentPhoneToCart = function() {
 };
 </script>
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-  // البحث عن جميع أزرار/روابط "عرض الكل" في الصفحة الرئيسية
-  const allBtns = Array.from(document.querySelectorAll('a, button, span')).filter(
-          el => el.textContent.trim() === 'عرض الكل' && !el.dataset.zpDone
-
-
-  );
-
-  // ==========================================
-  // 1) خانة 1: تحويل أول "عرض الكل" إلى زر "الشركات"
-  // ==========================================
-  if (allBtns[0]) {
-    const oldBtn1 = allBtns[0];
-    const wrap1 = document.createElement('div');
-    wrap1.className = 'zp-dropdown-wrap';
-    wrap1.innerHTML = `
-      <button type="button" class="zp-brands-btn" id="zpBrandsBtn">الشركات ▾</button>
-      <div class="zp-dropdown-menu" id="zpBrandsMenu">
-        <button type="button" class="zp-dropdown-item active" data-brand="all">الكل</button>
-        <button type="button" class="zp-dropdown-item" data-brand="iphone">iPhone</button>
-        <button type="button" class="zp-dropdown-item" data-brand="samsung">Samsung</button>
-        <button type="button" class="zp-dropdown-item" data-brand="honor">Honor</button>
-        <button type="button" class="zp-dropdown-item" data-brand="vivo">Vivo</button>
-        <button type="button" class="zp-dropdown-item" data-brand="oneplus">OnePlus</button>
-      </div>
-    `;
-    oldBtn1.parentNode.replaceChild(wrap1, oldBtn1);
-
-    const bBtn = wrap1.querySelector('#zpBrandsBtn');
-    const bMenu = wrap1.querySelector('#zpBrandsMenu');
-
-    bBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      document.querySelectorAll('.zp-dropdown-menu').forEach(m => {
-        if (m !== bMenu) m.classList.remove('show');
-      });
-      bMenu.classList.toggle('show');
-    });
-
-    bMenu.querySelectorAll('.zp-dropdown-item').forEach(item => {
-      item.addEventListener('click', () => {
-        bMenu.querySelectorAll('.zp-dropdown-item').forEach(i => i.classList.remove('active'));
-        item.classList.add('active');
-        const brand = item.dataset.brand;
-        bBtn.textContent = brand === 'all' ? 'الشركات ▾' : item.textContent + ' ▾';
-        bMenu.classList.remove('show');
-        zpFilterByBrand(brand);
-      });
-    });
-  }
-
-  // ==========================================
-  // 2) خانة 2: تحويل ثاني "عرض الكل" إلى زر الفلتر (أيقونة الصورة 2)
-  // ==========================================
-  if (allBtns[1]) {
-    const oldBtn2 = allBtns[1];
-    const wrap2 = document.createElement('div');
-    wrap2.className = 'zp-dropdown-wrap';
-    wrap2.innerHTML = `
-      <button type="button" class="zp-filter-btn" id="zpSortBtn" aria-label="ترتيب السعر">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="4" y1="6" x2="20" y2="6"></line>
-          <line x1="8" y1="6" x2="8" y2="6"></line>
-          <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
-          <line x1="4" y1="12" x2="20" y2="12"></line>
-          <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
-          <line x1="4" y1="18" x2="20" y2="18"></line>
-          <circle cx="11" cy="18" r="2" fill="currentColor"></circle>
-        </svg>
-      </button>
-      <div class="zp-dropdown-menu" id="zpSortMenu">
-        <button type="button" class="zp-dropdown-item active" data-sort="default">الكل (الافتراضي)</button>
-        <button type="button" class="zp-dropdown-item" data-sort="high">السعر الأعلى</button>
-        <button type="button" class="zp-dropdown-item" data-sort="low">السعر الأقل</button>
-      </div>
-    `;
-    oldBtn2.parentNode.replaceChild(wrap2, oldBtn2);
-
-    const sBtn = wrap2.querySelector('#zpSortBtn');
-    const sMenu = wrap2.querySelector('#zpSortMenu');
-
-    sBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      document.querySelectorAll('.zp-dropdown-menu').forEach(m => {
-        if (m !== sMenu) m.classList.remove('show');
-      });
-      sMenu.classList.toggle('show');
-    });
-
-    sMenu.querySelectorAll('.zp-dropdown-item').forEach(item => {
-      item.addEventListener('click', () => {
-        sMenu.querySelectorAll('.zp-dropdown-item').forEach(i => i.classList.remove('active'));
-        item.classList.add('active');
-        sMenu.classList.remove('show');
-        zpSortByPrice(item.dataset.sort);
-      });
-    });
-  }
 
 function zpInitDropdowns() {
   const allBtns = Array.from(document.querySelectorAll('a, button, span, div')).filter(
-    el => el.textContent.trim() === 'عرض الكل' && el.children.length === 0 && !el.dataset.zpDone
+    el => el.textContent.trim() === 'عرض الكل' && !el.dataset.zpDone
   );
 
   // 1) زر الشركات (مكان أول عرض الكل)
@@ -2357,23 +2256,10 @@ window.addEventListener('load', zpInitDropdowns);
 setTimeout(zpInitDropdowns, 600);
 
 
-// دالة الفلترة حسب الشركة
-function zpFilterByBrand(brand) {
-  const cards = document.querySelectorAll('.product-card, [class*="product-card"]');
-  cards.forEach(card => {
-    const text = card.textContent.toLowerCase();
-    if (brand === 'all') {
-      card.style.display = '';
-    } else if (brand === 'iphone') {
-      card.style.display = (text.includes('iphone') || text.includes('apple')) ? '' : 'none';
-    } else {
-      card.style.display = text.includes(brand) ? '' : 'none';
-    }
-  });
-}
 
-// دالة الترتيب حسب السعر (الأعلى / الأقل)
-function zpSortByPrice(mode) {
+
+</script>
+  
 <style>
   .zp-dropdown-wrap {
     position: relative !important;
@@ -2382,17 +2268,7 @@ function zpSortByPrice(mode) {
   }
   .zp-brands-btn {
     background: transparent !important;
-    color: #facc15 !important;
-    border: 1px solid #facc15 !important;
-    padding: 5px 12px !important;
-    border-radius: 10px !important;
-    font-size: 13px !important;
-    font-weight: bold !important;
-    cursor: pointer !important;
-    white-space: nowrap !important;
-  }
-  .zp-filter-btn {
-    background: #facc15 !important;
+ !important;
     color: #111827 !important;
     border: none !important;
     padding: 6px 10px !important;
