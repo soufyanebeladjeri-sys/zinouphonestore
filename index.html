@@ -432,62 +432,7 @@
 
 
     </header>
-<!-- أزرار الوضع الليلي والترجمة -->
-<div class="top-controls-bar">
-  <!-- زر اللغة والترجمة (المربع 2) -->
-  <div class="lang-wrapper">
-    <button type="button" class="ctrl-btn" id="langBtn" onclick="toggleLangMenu(event)" aria-label="تغيير اللغة">
-      <svg class="ctrl-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="6 9 12 15 18 9"></polyline>
-      </svg>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"></circle>
-        <line x1="2" y1="12" x2="22" y2="12"></line>
-        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-      </svg>
-    </button>
 
-    <div class="lang-dropdown" id="langDropdown">
-      <button type="button" class="lang-option selected" data-lang="ar" onclick="selectLang('ar', this)">
-        <span class="lang-option-right">
-          <span class="lang-flag">🇩🇿</span>
-          <span>العربية</span>
-        </span>
-        <span class="lang-dot"></span>
-      </button>
-      <button type="button" class="lang-option" data-lang="fr" onclick="selectLang('fr', this)">
-        <span class="lang-option-right">
-          <span class="lang-flag">🇫🇷</span>
-          <span>Français</span>
-        </span>
-        <span class="lang-dot"></span>
-      </button>
-      <button type="button" class="lang-option" data-lang="en" onclick="selectLang('en', this)">
-        <span class="lang-option-right">
-          <span class="lang-flag">🇬🇧</span>
-          <span>English</span>
-        </span>
-        <span class="lang-dot"></span>
-      </button>
-    </div>
-  </div>
-
-  <!-- زر الوضع الليلي / النهاري (المربع 1) -->
-  <button type="button" class="ctrl-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="الوضع الليلي / النهاري">
-    <!-- أيقونة الشمس (تظهر في الوضع الليلي) -->
-    <svg id="sunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="4"></circle>
-      <path d="M12 2v2"></path><path d="M12 20v2"></path>
-      <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
-      <path d="M2 12h2"></path><path d="M20 12h2"></path>
-      <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
-    </svg>
-    <!-- أيقونة الهلال (تظهر في الوضع النهاري) -->
-    <svg id="moonIcon" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-    </svg>
-  </button>
-</div>
 
     <!-- خانة البحث -->
     <div class="search-box">
