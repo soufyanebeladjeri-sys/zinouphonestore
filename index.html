@@ -2391,11 +2391,7 @@ function zpSortByPrice(mode) {
     display: block !important;
     margin: 0 !important;
   }
-  .zp-dropdown-item:hover,
-  .zp-dropdown-item.active {
-    background: rgba(250, 204, 21, 0.2) !important;
-    color: #facc15 !important;
-  }
+
 </style>
 
 <script>
@@ -2485,34 +2481,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     sMenu.querySelectorAll('.zp-dropdown-item').forEach(item => {
       item.addEventListener('click', () => {
-        sMenu.querySelectorAll('.zp-dropdown-item').forEach(i => i.classList.remove('active'));
-        item.classList.add('active');
-        sMenu.classList.remove('show');
-        zpSortByPrice(item.dataset.sort);
-      });
-    });
-  }
-
-  // إغلاق القوائم عند الضغط في أي مكان فارغ
-  document.addEventListener('click', () => {
-    document.querySelectorAll('.zp-dropdown-menu').forEach(m => m.classList.remove('show'));
-  });
-});
-
-function zpFilterByBrand(brand) {
-  const cards = document.querySelectorAll('.product-card, [class*="product-card"]');
-  cards.forEach(card => {
-    const text = card.textContent.toLowerCase();
-    if (brand === 'all') {
-      card.style.display = '';
-    } else if (brand === 'iphone') {
-      card.style.display = (text.includes('iphone') || text.includes('apple')) ? '' : 'none';
-    } else {
-      card.style.display = text.includes(brand) ? '' : 'none';
-    }
-  });
-}
-
+// دالة الترتيب حسب السعر (الأعلى / الأقل)
 function zpSortByPrice(mode) {
   const firstCard = document.querySelector('.product-card');
   if (!firstCard || !firstCard.parentElement) return;
@@ -2534,6 +2503,73 @@ function zpSortByPrice(mode) {
   cards.forEach(c => grid.appendChild(c));
 }
 </script>
+
+<style>
+  .zp-dropdown-wrap {
+    position: relative !important;
+    display: inline-block !important;
+    margin-right: auto !important;
+  }
+  .zp-brands-btn {
+    background: transparent !important;
+    color: #facc15 !important;
+    border: 1px solid #facc15 !important;
+    padding: 5px 12px !important;
+    border-radius: 10px !important;
+    font-size: 13px !important;
+    font-weight: bold !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+  }
+  .zp-filter-btn {
+    background: #facc15 !important;
+    color: #111827 !important;
+    border: none !important;
+    padding: 6px 10px !important;
+    border-radius: 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    cursor: pointer !important;
+  }
+  .zp-dropdown-menu {
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    left: 0 !important;
+    background: #181a24 !important;
+    border: 1px solid #facc15 !important;
+    border-radius: 12px !important;
+    min-width: 145px !important;
+    padding: 6px !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7) !important;
+    z-index: 9999 !important;
+    display: none !important;
+    flex-direction: column !important;
+    direction: rtl !important;
+  }
+  .zp-dropdown-menu.show {
+    display: flex !important;
+  }
+  .zp-dropdown-item {
+    width: 100% !important;
+    background: transparent !important;
+    color: #ffffff !important;
+    border: none !important;
+    text-align: right !important;
+    padding: 9px 12px !important;
+    border-radius: 8px !important;
+    font-size: 13.5px !important;
+    cursor: pointer !important;
+    display: block !important;
+    margin: 0 !important;
+  }
+  .zp-dropdown-item:hover,
+  .zp-dropdown-item.active {
+    background: rgba(250, 204, 21, 0.2) !important;
+    color: #facc15 !important;
+  }
+</style>
+
 
 
 </body>
