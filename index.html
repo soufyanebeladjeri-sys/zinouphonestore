@@ -432,6 +432,62 @@
 
 
     </header>
+<!-- أزرار الوضع الليلي والترجمة -->
+<div class="top-controls-bar">
+  <!-- زر اللغة والترجمة (المربع 2) -->
+  <div class="lang-wrapper">
+    <button type="button" class="ctrl-btn" id="langBtn" onclick="toggleLangMenu(event)" aria-label="تغيير اللغة">
+      <svg class="ctrl-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="2" y1="12" x2="22" y2="12"></line>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+      </svg>
+    </button>
+
+    <div class="lang-dropdown" id="langDropdown">
+      <button type="button" class="lang-option selected" data-lang="ar" onclick="selectLang('ar', this)">
+        <span class="lang-option-right">
+          <span class="lang-flag">🇩🇿</span>
+          <span>العربية</span>
+        </span>
+        <span class="lang-dot"></span>
+      </button>
+      <button type="button" class="lang-option" data-lang="fr" onclick="selectLang('fr', this)">
+        <span class="lang-option-right">
+          <span class="lang-flag">🇫🇷</span>
+          <span>Français</span>
+        </span>
+        <span class="lang-dot"></span>
+      </button>
+      <button type="button" class="lang-option" data-lang="en" onclick="selectLang('en', this)">
+        <span class="lang-option-right">
+          <span class="lang-flag">🇬🇧</span>
+          <span>English</span>
+        </span>
+        <span class="lang-dot"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- زر الوضع الليلي / النهاري (المربع 1) -->
+  <button type="button" class="ctrl-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="الوضع الليلي / النهاري">
+    <!-- أيقونة الشمس (تظهر في الوضع الليلي) -->
+    <svg id="sunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2"></path><path d="M12 20v2"></path>
+      <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+      <path d="M2 12h2"></path><path d="M20 12h2"></path>
+      <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+    </svg>
+    <!-- أيقونة الهلال (تظهر في الوضع النهاري) -->
+    <svg id="moonIcon" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+    </svg>
+  </button>
+</div>
 
     <!-- خانة البحث -->
     <div class="search-box">
@@ -1123,6 +1179,140 @@
   color: #000;
   border-color: #ffd000;
 }
+/* شريط أيقونات الوضع الليلي واللغة فوق البحث */
+.top-controls-bar {
+  display: flex;
+  justify-content: flex-end; /* محاذاة لليمين فوق شريط البحث */
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 999;
+}
+
+.ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+.ctrl-btn:hover,
+.ctrl-btn.active {
+  background: rgba(255, 255, 255, 0.1);
+}
+.ctrl-btn svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+.ctrl-chevron {
+  width: 14px !important;
+  height: 14px !important;
+  transition: transform 0.2s ease;
+}
+.ctrl-btn.active .ctrl-chevron {
+  transform: rotate(180deg);
+}
+
+/* القائمة المنسدلة للغات */
+.lang-wrapper {
+  position: relative;
+}
+.lang-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 165px;
+  background: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+  overflow: hidden;
+  padding: 6px 0;
+}
+.lang-dropdown.show {
+  display: block;
+}
+.lang-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 10px 14px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: right;
+  transition: background 0.15s;
+}
+.lang-option:hover {
+  background: rgba(255,255,255,0.08);
+}
+.lang-option-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lang-flag {
+  font-size: 18px;
+  line-height: 1;
+}
+.lang-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444; /* النقطة الحمراء */
+  opacity: 0;
+}
+.lang-option.selected .lang-dot {
+  opacity: 1;
+}
+
+/* ألوان الوضع النهاري (Light Mode) */
+body.light-mode {
+  background: #f4f6f8 !important;
+  color: #111827 !important;
+}
+body.light-mode .ctrl-btn {
+  color: #111827;
+}
+body.light-mode .ctrl-btn:hover,
+body.light-mode .ctrl-btn.active {
+  background: #e5e7eb;
+}
+body.light-mode .lang-dropdown {
+  background: #ffffff;
+  border-color: #e5e7eb;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+body.light-mode .lang-option {
+  color: #111827;
+}
+body.light-mode .lang-option:hover {
+  background: #f3f4f6;
+}
+body.light-mode .product-card,
+body.light-mode .empty-slot {
+  background: #ffffff !important;
+  border-color: #d1d5db !important;
+  color: #111827 !important;
+}
+body.light-mode .product-title {
+  color: #111827 !important;
+}
+body.light-mode .product-sub {
+  color: #6b7280 !important;
+}
 
 </style>
 
@@ -1288,6 +1478,52 @@ window.addEventListener('DOMContentLoaded', initPopularPagination);
 </script>
 
 
+<script>
+// التبديل بين الوضع الليلي والنهاري
+function toggleTheme() {
+  const isLight = document.body.classList.toggle('light-mode');
+  document.getElementById('sunIcon').style.display = isLight ? 'none' : 'block';
+  document.getElementById('moonIcon').style.display = isLight ? 'block' : 'none';
+  localStorage.setItem('zinou_theme', isLight ? 'light' : 'dark');
+}
+
+// حفظ اختيار الوضع عند تحديث الصفحة
+window.addEventListener('DOMContentLoaded', () => {
+  if (localStorage.getItem('zinou_theme') === 'light') {
+    document.body.classList.add('light-mode');
+    document.getElementById('sunIcon').style.display = 'none';
+    document.getElementById('moonIcon').style.display = 'block';
+  }
+});
+
+// فتح وإغلاق قائمة اللغات
+function toggleLangMenu(e) {
+  e.stopPropagation();
+  const btn = document.getElementById('langBtn');
+  const menu = document.getElementById('langDropdown');
+  btn.classList.toggle('active');
+  menu.classList.toggle('show');
+}
+
+// اختيار اللغة ونقل النقطة الحمراء
+function selectLang(lang, el) {
+  document.querySelectorAll('.lang-option').forEach(opt => opt.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('langBtn').classList.remove('active');
+  document.getElementById('langDropdown').classList.remove('show');
+  localStorage.setItem('zinou_lang', lang);
+}
+
+// إغلاق القائمة عند الضغط في أي مكان آخر
+document.addEventListener('click', () => {
+  const btn = document.getElementById('langBtn');
+  const menu = document.getElementById('langDropdown');
+  if (btn && menu) {
+    btn.classList.remove('active');
+    menu.classList.remove('show');
+  }
+});
+</script>
 
 </body>
 </html>
