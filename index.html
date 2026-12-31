@@ -1273,10 +1273,15 @@ function renderPopularPage(pageNum, shouldScroll = true) {
   }
 
   // عند الضغط على 1 أو 2 أو 3، يعود المتصفح بسلاسة لأعلى قسم "الكل"
-  if (shouldScroll) {
-    const topTarget = grid.previousElementSibling || grid;
-    topTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (shouldScroll) {
+    const searchBox = document.querySelector('input[type="search"], input[placeholder*="ابحث"]');
+    if (searchBox) {
+      searchBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
+
 }
 
 window.addEventListener('DOMContentLoaded', initPopularPagination);
