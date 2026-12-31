@@ -641,7 +641,99 @@
     renderStore();
   </script>
   <!-- ====== صفحة تفاصيل الهاتف ومواصفاته ====== -->
-<style>
+  <style>
+    /* عداد السلة الأحمر */
+.cart-badge {
+  position: absolute;
+  top: 2px;
+  right: 22%;
+  background: #ef4444;
+  color: #fff;
+  font-size: 11px;
+  font-weight: bold;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+/* نافذة السلة */
+.cart-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 9999;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.cart-modal-overlay.show { display: flex; }
+
+.cart-modal-box {
+  background: #14161f;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 20px 20px 0 0;
+  padding: 20px;
+  max-height: 80vh;
+  overflow-y: auto;
+  color: #fff;
+  border-top: 2px solid #facc15;
+}
+.cart-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.cart-modal-header h3 { margin: 0; color: #facc15; font-size: 18px; }
+.cart-close-btn {
+  background: #232736;
+  color: #fff;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+}
+.cart-item {
+  background: #1d202d;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #2b2f40;
+}
+.cart-item-info h4 { margin: 0 0 4px; font-size: 15px; }
+.cart-item-info p { margin: 0; font-size: 13px; color: #9ca3af; }
+.cart-del-btn {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.cart-checkout-btn {
+  width: 100%;
+  background: #facc15;
+  color: #000;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
   .phone-modal {
     position: fixed;
     inset: 0;
@@ -947,22 +1039,6 @@
 </div>
 
 
-  <!-- 2 و 3. الكمية وزر السلة -->
-  <div class="pd-actions-row">
-    <div class="pd-qty-box">
-      <button type="button" class="pd-qty-btn" onclick="changePdQty(-1)">-</button>
-      <span class="pd-qty-num" id="pdQtyNum">1</span>
-      <button type="button" class="pd-qty-btn" onclick="changePdQty(1)">+</button>
-    </div>
-
-    <button type="button" class="pd-add-cart-btn" onclick="addCurrentPhoneToCart()">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle>
-        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-      </svg>
-      <span>أضف إلى السلة</span>
-    </button>
-  </div>
 
   <!-- 4، 5، 6، 7. المزايا (2x2 مثل الصورة 3) -->
   <div class="pd-features-grid">
@@ -1963,6 +2039,110 @@ function addCurrentPhoneToCart() {
   localStorage.setItem('zinou_cart', JSON.stringify(cart));
   alert(`تمت إضافة ${phoneName} (${selectedPhoneVariant}) × ${selectedPhoneQty} إلى السلة بنجاح!`);
 }
+</script>
+<!-- نافذة السلة -->
+<div class="cart-modal-overlay" id="cartModal" onclick="if(event.target===this) closeCartModal()">
+  <div class="cart-modal-box">
+    <div class="cart-modal-header">
+      <h3>🛒 سلة المشتريات</h3>
+      <button type="button" class="cart-close-btn" onclick="closeCartModal()">×</button>
+    </div>
+    <div id="cartItemsList"></div>
+    <button type="button" class="cart-checkout-btn" id="cartCheckoutBtn" onclick="sendCartToWhatsApp()">
+      إتمام الطلب عبر واتساب
+    </button>
+  </div>
+</div>
+<script>
+// تحديث عداد السلة تلقائياً
+function updateCartBadge() {
+  const cart = JSON.parse(localStorage.getItem('zinou_cart') || '[]');
+  const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+
+  // البحث عن زر السلة في الشريط السفلي تلقائياً
+  const navItems = document.querySelectorAll('nav a, nav button, .bottom-nav a, .bottom-nav button, .nav-item');
+  navItems.forEach(el => {
+    if (el.textContent.includes('السلة')) {
+      el.style.position = 'relative';
+      let badge = el.querySelector('.cart-badge');
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'cart-badge';
+        el.appendChild(badge);
+      }
+      if (totalQty > 0) {
+        badge.textContent = totalQty;
+        badge.style.display = 'flex';
+      } else {
+        badge.style.display = 'none';
+      }
+      // ربط الضغط على "السلة" بفتح النافذة
+      el.onclick = function(e) {
+        e.preventDefault();
+        openCartModal();
+      };
+    }
+  });
+}
+
+// فتح نافذة السلة وعرض المنتجات
+function openCartModal() {
+  const list = document.getElementById('cartItemsList');
+  const btn = document.getElementById('cartCheckoutBtn');
+  const cart = JSON.parse(localStorage.getItem('zinou_cart') || '[]');
+
+  if (cart.length === 0) {
+    list.innerHTML = '<p style="text-align:center;color:#9ca3af;padding:24px 0;">السلة فارغة حالياً</p>';
+    btn.style.display = 'none';
+  } else {
+    btn.style.display = 'block';
+    list.innerHTML = cart.map((item, idx) => `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <h4>${item.name}</h4>
+          <p>النسخة: ${item.variant} | الكمية: ${item.qty}</p>
+        </div>
+        <button type="button" class="cart-del-btn" onclick="removeCartItem(${idx})">حذف</button>
+      </div>
+    `).join('');
+  }
+  document.getElementById('cartModal').classList.add('show');
+}
+
+function closeCartModal() {
+  document.getElementById('cartModal').classList.remove('show');
+}
+
+function removeCartItem(index) {
+  let cart = JSON.parse(localStorage.getItem('zinou_cart') || '[]');
+  cart.splice(index, 1);
+  localStorage.setItem('zinou_cart', JSON.stringify(cart));
+  updateCartBadge();
+  openCartModal();
+}
+
+// إرسال السلة إلى واتساب (ضع رقمك مكان 213XXXXXXXXX)
+function sendCartToWhatsApp() {
+  const cart = JSON.parse(localStorage.getItem('zinou_cart') || '[]');
+  if (cart.length === 0) return;
+  let msg = "مرحباً، أريد طلب هذه الهواتف:\n\n";
+  cart.forEach((item, i) => {
+    msg += `${i + 1}. ${item.name} (${item.variant}) × ${item.qty}\n`;
+  });
+  window.open(`https://wa.me/213562974192?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// تشغيل التحديث عند تحميل الصفحة
+document.addEventListener('DOMContentLoaded', updateCartBadge);
+
+// تعديل دالة الإضافة للسلة لتحديث العداد فوراً
+const oldAddCart = window.addCurrentPhoneToCart;
+window.addCurrentPhoneToCart = function() {
+  if (typeof oldAddCart === 'function') {
+    oldAddCart();
+  }
+  updateCartBadge();
+};
 </script>
 
 </body>
