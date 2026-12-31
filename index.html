@@ -1313,6 +1313,48 @@ body.light-mode .product-title {
 body.light-mode .product-sub {
   color: #6b7280 !important;
 }
+/* 1. نقل أيقونات الوضع الليلي واللغة إلى اليمين */
+.top-controls-bar {
+  justify-content: flex-start !important;
+}
+
+/* 2. إصلاح لون الشعار في الوضع النهاري (تأثير ذكي يظهر الشعار بوضوح) */
+body.light-mode header img,
+body.light-mode .logo img,
+body.light-mode header svg {
+  filter: invert(1) hue-rotate(180deg);
+}
+body.light-mode header,
+body.light-mode .site-header {
+  background: #ffffff !important;
+  color: #111827 !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+/* 3. إصلاح ألوان التصنيفات (لابتوب، سماعات) في الوضع النهاري */
+body.light-mode .categories .cat-card:not(.active),
+body.light-mode #categories > div:not(.active),
+body.light-mode .category-card:not(.active) {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  color: #111827 !important;
+}
+body.light-mode .categories h3,
+body.light-mode .categories p,
+body.light-mode .categories span,
+body.light-mode #categories h3,
+body.light-mode #categories span {
+  color: #111827 !important;
+}
+
+/* 4. تفتيح خانة البحث في الوضع النهاري */
+body.light-mode .search-box {
+  background: #ffffff !important;
+  border: 1px solid #d1d5db !important;
+}
+body.light-mode #searchInput {
+  color: #111827 !important;
+}
 
 </style>
 
@@ -1506,13 +1548,151 @@ function toggleLangMenu(e) {
 }
 
 // اختيار اللغة ونقل النقطة الحمراء
+// قاموس الترجمة (عربي - فرنسي - إنجليزي)
+const TRANSLATIONS = {
+  ar: {
+    dir: 'rtl',
+    search: 'ابحث عن هاتف أو منتج...',
+    categories: 'التصنيفات',
+    viewAll: 'عرض الكل',
+    phones: 'الهواتف',
+    laptops: 'لابتوب',
+    watches: 'سماعات',
+    all: 'الكل',
+    bestSellers: 'الأكثر مبيعاً',
+    emptySlot: 'خانة هاتف',
+    home: 'الرئيسية',
+    contact: 'تواصل',
+    cart: 'السلة',
+    account: 'حسابي',
+    product1: '1 منتج',
+    product0: '0 منتج'
+  },
+  fr: {
+    dir: 'ltr',
+    search: 'Rechercher un téléphone ou produit...',
+    categories: 'Catégories',
+    viewAll: 'Voir tout',
+    phones: 'Téléphones',
+    laptops: 'PC Portables',
+    watches: 'Écouteurs',
+    all: 'Tout',
+    bestSellers: 'Meilleures ventes',
+    emptySlot: 'Emplacement',
+    home: 'Accueil',
+    contact: 'Contact',
+    cart: 'Panier',
+    account: 'Compte',
+    product1: '1 produit',
+    product0: '0 produit'
+  },
+  en: {
+    dir: 'ltr',
+    search: 'Search for a phone or product...',
+    categories: 'Categories',
+    viewAll: 'View all',
+    phones: 'Phones',
+    laptops: 'Laptops',
+    watches: 'Headphones',
+    all: 'All',
+    bestSellers: 'Best Sellers',
+    emptySlot: 'Phone slot',
+    home: 'Home',
+    contact: 'Contact',
+    cart: 'Cart',
+    account: 'Account',
+    product1: '1 product',
+    product0: '0 products'
+  }
+};
+
+function applyTranslation(lang) {
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.ar;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = t.dir;
+
+  // ترجمة مربع البحث
+  const searchInput = document.getElementById('searchInput');
+  if (searchInput) searchInput.placeholder = t.search;
+
+  // خريطة استبدال النصوص تلقائياً في الصفحة
+  const textMap = {
+    'التصنيفات': t.categories,
+    'Catégories': t.categories,
+    'Categories': t.categories,
+    'عرض الكل': t.viewAll,
+    'Voir tout': t.viewAll,
+    'View all': t.viewAll,
+    'الهواتف': t.phones,
+    'Téléphones': t.phones,
+    'Phones': t.phones,
+    'لابتوب': t.laptops,
+    'PC Portables': t.laptops,
+    'Laptops': t.laptops,
+    'سماعات': t.watches,
+    'Écouteurs': t.watches,
+    'Headphones': t.watches,
+    'الكل': t.all,
+    'Tout': t.all,
+    'All': t.all,
+    'الأكثر مبيعاً': t.bestSellers,
+    'Meilleures ventes': t.bestSellers,
+    'Best Sellers': t.bestSellers,
+    'خانة هاتف': t.emptySlot,
+    'Emplacement': t.emptySlot,
+    'Phone slot': t.emptySlot,
+    'الرئيسية': t.home,
+    'Accueil': t.home,
+    'Home': t.home,
+    'تواصل': t.contact,
+    'Contact': t.contact,
+    'السلة': t.cart,
+    'Panier': t.cart,
+    'Cart': t.cart,
+    'حسابي': t.account,
+    'Compte': t.account,
+    'Account': t.account,
+    '1 منتج': t.product1,
+    '1 produit': t.product1,
+    '1 product': t.product1,
+    '0 منتج': t.product0,
+    '0 produit': t.product0,
+    '0 products': t.product0
+  };
+
+  // تحديث كل النصوص المطابقة في الموقع
+  document.querySelectorAll('h2, h3, a, span, p, div').forEach(el => {
+    if (el.children.length === 0) {
+      const txt = el.textContent.trim();
+      if (textMap[txt]) {
+        el.textContent = textMap[txt];
+      }
+    }
+  });
+}
+
+// اختيار اللغة ونقل النقطة الحمراء وتفعيل الترجمة فوراً
 function selectLang(lang, el) {
   document.querySelectorAll('.lang-option').forEach(opt => opt.classList.remove('selected'));
-  el.classList.add('selected');
-  document.getElementById('langBtn').classList.remove('active');
-  document.getElementById('langDropdown').classList.remove('show');
+  if (el) el.classList.add('selected');
+  const btn = document.getElementById('langBtn');
+  const menu = document.getElementById('langDropdown');
+  if (btn) btn.classList.remove('active');
+  if (menu) menu.classList.remove('show');
+
   localStorage.setItem('zinou_lang', lang);
+  applyTranslation(lang);
 }
+
+// تفعيل اللغة المحفوظة تلقائياً عند فتح الموقع
+window.addEventListener('DOMContentLoaded', () => {
+  const savedLang = localStorage.getItem('zinou_lang') || 'ar';
+  const targetOpt = document.querySelector(`.lang-option[data-lang="${savedLang}"]`);
+  if (savedLang !== 'ar' && targetOpt) {
+    selectLang(savedLang, targetOpt);
+  }
+});
+
 
 // إغلاق القائمة عند الضغط في أي مكان آخر
 document.addEventListener('click', () => {
