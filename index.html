@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZINOU PHONE | متجر الهواتف والإلكترونيات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #181818;
+      --bg-card: #242424;
+      --bg-input: #2c2c2c;
+      --accent: #ffd600;
+      --accent-dark: #181818;
+      --text-main: #ffffff;
+      --text-muted: #9e9e9e;
+      --border: #333333;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 90px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* الهيدر والشعار */
+    .logo-header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px 8px 16px;
+    }
+
+    .logo-svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      display: block;
+    }
+
+    /* خانة البحث */
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+    }
+
+    .search-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-main);
+      padding: 12px 16px;
+      font-size: 14px;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-btn {
+      background: var(--accent);
+      border: none;
+      width: 50px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* عناوين الأقسام */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-header a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* التصنيفات */
+    .categories {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 24px;
+      scrollbar-width: none;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-card {
+      min-width: 120px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: 0.2s;
+      flex-shrink: 0;
+    }
+
+    .cat-card.active {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+
+    .cat-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .cat-card span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .cat-card.active span {
+      color: #333333;
+      font-weight: 600;
+    }
+
+    /* شبكة المنتجات */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .product-card.empty-slot {
+      border: 1.5px dashed #444;
+      background: #1f1f1f;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 175px;
+      color: var(--text-muted);
+    }
+
+    .empty-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px dashed #555;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 4px;
+      color: #666;
+    }
+
+    .empty-slot p {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 120px;
+      object-fit: contain;
+      background: #2c2c2c;
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .product-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .product-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .product-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .product-price {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .badge-sale {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--accent);
+      color: var(--accent-dark);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    /* الشريط السفلي */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #141414;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 0;
+      z-index: 100;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+    }
+
+    .nav-item.active {
+      color: var(--accent);
+    }
+            /* رفع كل المحتوى معاً عند الخط الأحمر مع الحفاظ على نفس المسافات بين العناصر */
+    .container {
+      padding-top: 0 !important;
+      margin-top: -16px !important;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- الشعار فوق خانة البحث -->
+    <header class="logo-header">
+      <!-- إذا أردت استخدام صورتك الأصلية مباشرة، ارفعها بجانب هذا الملف وأزل التعليق عن السطر التالي: -->
+      <!-- <img src="242836_4.png" alt="ZINOU PHONE" style="width:100%;max-width:390px;height:auto;mix-blend-mode:lighten;" /> -->
+
+<style>
+  .logo-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 390px;
+    margin: 0 auto;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .logo-btn img {
+    width: 100%;
+    height: auto;
+    display: block;
+    mix-blend-mode: lighten;
+    filter: brightness(0.75) contrast(2.8) saturate(1.15) hue-rotate(0deg);
+  }
+  .logo-wrench {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0% 78% 58% 12%);
+    pointer-events: none;
+  }
+  @keyframes wrenchBounce {
+    0%   { transform: translateY(0); }
+    45%  { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+  }
+  .logo-btn.bounce .logo-wrench {
+    animation: wrenchBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+</style>
+
+<div class="logo-btn bounce" id="siteLogoBtn" onclick="goHomeWithWrench(this)">
+  <img src="f2161bb183d5d43f865dbb9295c78c5e4fdf8bd1dc521cf1f467d90a599c9895.png" alt="ZINOU PHONE" />
+  <img class="logo-wrench" src="f2161bb183d5d43f865dbb9295c78c5e4fdf8bd1dc521cf1f467d90a599c9895.png" alt="" />
+</div>
+
+<script>
+  function playWrenchBounce(el) {
+    el.classList.remove('bounce');
+    void el.offsetWidth;
+    el.classList.add('bounce');
+  }
+
+  function goHomeWithWrench(el) {
+    playWrenchBounce(el);
+
+    // إذا كان هناك تبويب "الرئيسية" داخل نفس الصفحة يضغط عليه تلقائياً للعودة بدون تحديث
+    const navItems = document.querySelectorAll('a, button, .nav-item');
+    for (const item of navItems) {
+      if (item.textContent && item.textContent.trim() === 'الرئيسية') {
+        item.click();
+        break;
+      }
+    }
+
+    // الصعود لأعلى الصفحة بسلاسة
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+
+
+
+
+
+
+    </header>
+
+    <!-- خانة البحث -->
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="ابحث عن هاتف أو منتج..." oninput="renderStore()" />
+      <button class="search-btn" aria-label="بحث">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#181818" stroke-width="2.5">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- التصنيفات -->
+    <div class="section-header">
+      <h2>التصنيفات</h2>
+      <a href="#" onclick="selectCategory('all'); return false;">عرض الكل</a>
+    </div>
+    <div class="categories" id="categoriesContainer"></div>
+
+    <!-- الأكثر مبيعاً / الهواتف -->
+    <div class="section-header">
+      <h2>الأكثر مبيعاً</h2>
+      <a href="#" onclick="return false;">عرض الكل</a>
+    </div>
+    <div class="products-grid" id="popularGrid">
+      <div class="product-card" onclick="openPhonePage({
+  name: 'Vivo X100 Pro 5G',
+  price: '100,000 دج',
+  badge: 'متوفر',
+  image: 'vivo-x100-pro.png.jpg',
+  screenShort: '6.78\" LTPO AMOLED 120Hz',
+  cpuShort: 'Dimensity 9300',
+  batteryShort: '5400 mAh / 100W',
+  camShort: '50 MP (ZEISS)',
+  specs: {
+    'الشاشة': '6.78 بوصة LTPO AMOLED 120Hz',
+    'المعالج': 'MediaTek Dimensity 9300',
+    'الرام والتخزين': '16GB RAM / 512GB',
+    'الكاميرا الخلفية': 'ثلاثية 50MP + 50MP + 50MP ZEISS',
+    'البطارية والشحن': '5400mAh شحن سريع 100W',
+    'الشبكة': '5G / NFC'
+  }
+})" style="cursor:pointer; background:#242424; border-radius:16px; padding:12px; border:1px solid #333;">
+  <img class="product-img" src="vivo-x100-pro.png.jpg" alt="Vivo X100 Pro" style="width:100%; height:140px; object-fit:contain; margin-bottom:8px;" />
+  <div class="product-title" style="font-size:15px; font-weight:700; color:#fff;">Vivo X100 Pro</div>
+  <div class="product-sub" style="font-size:12px; color:#9e9e9e;">512GB / 16GB RAM</div>
+  <div class="product-bottom" style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+    <span class="product-price" style="color:#ffd000; font-weight:800; font-size:15px;">100,000 دج</span>
+  </div>
+</div>
+
+    </div>
+
+    <!-- العروض السريعة -->
+    <div class="section-header">
+      <h2>عروض سريعة ⚡</h2>
+      <a href="#" onclick="return false;">عرض الكل</a>
+    </div>
+    <div class="products-grid" id="flashGrid"></div>
+  </div>
+
+  <!-- الشريط السفلي -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" aria-label="الرئيسية">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>
+      <span>الرئيسية</span>
+    </button>
+    <button class="nav-item" aria-label="الرسائل">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>تواصل</span>
+    </button>
+    <button class="nav-item" aria-label="السلة">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+      <span>السلة</span>
+    </button>
+    <button class="nav-item" aria-label="حسابي">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+      <span>حسابي</span>
+    </button>
+  </nav>
+
+  <script>
+    // قائمة التصنيفات
+    const categories = [
+      { id: 'phones', name: 'الهواتف' },
+      { id: 'laptops', name: 'لابتوب' },
+      { id: 'earbuds', name: 'سماعات' },
+      { id: 'watches', name: 'ساعات ذكية' },
+      { id: 'tablets', name: 'أجهزة لوحية' },
+      { id: 'accessories', name: 'إكسسوارات' }
+    ];
+
+    // أضف هواتفك ومنتجاتك هنا لاحقاً بهذا الشكل:
+    // { name: "iPhone 15 Pro", subtitle: "256GB", price: "220,000 دج", category: "phones", image: "link.jpg" }
+    const products = [
+  {
+    name: "Vivo X100 Pro 5G",
+    subtitle: "512GB / 16GB RAM",
+    price: "100,000 دج",
+    badge: "متوفر",
+    category: "phones",
+    image: "vivo-x100-pro.png.jpg",
+    screenShort: "6.78\" LTPO AMOLED 120Hz",
+    cpuShort: "Dimensity 9300",
+    batteryShort: "5400 mAh / 100W",
+    camShort: "50 MP (ZEISS)",
+    specs: {
+      "الشاشة": "6.78 بوصة LTPO AMOLED 120Hz",
+      "المعالج": "MediaTek Dimensity 9300",
+      "الرام والتخزين": "16GB RAM / 512GB",
+      "الكاميرا الخلفية": "ثلاثية 50MP + 50MP + 50MP ZEISS",
+      "البطارية والشحن": "5400mAh شحن سريع 100W",
+      "الشبكة": "5G / NFC"
+    }
+  }
+];
+
+
+    // أضف عروضك السريعة هنا لاحقاً بهذا الشكل:
+    // { name: "AirPods Pro", subtitle: "جديد", price: "35,000 دج", discount: "20%", image: "link.jpg" }
+    const flashSaleProducts = [];
+
+    let activeCategory = 'phones';
+
+    function selectCategory(id) {
+      activeCategory = id;
+      renderStore();
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('categoriesContainer');
+      container.innerHTML = categories.map(cat => {
+        const count = products.filter(p => p.category === cat.id).length;
+        return `
+          <div class="cat-card ${activeCategory === cat.id ? 'active' : ''}" onclick="selectCategory('${cat.id}')">
+            <h3>${cat.name}</h3>
+            <span>${count} منتج</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function emptySlotHTML(text) {
+      return `
+        <div class="product-card empty-slot">
+          <div class="empty-icon">+</div>
+          <p>${text}</p>
+        </div>
+      `;
+    }
+
+    function renderStore() {
+      renderCategories();
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === 'all' || p.category === activeCategory;
+        const matchQuery = !query || p.name.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      const popularGrid = document.getElementById('popularGrid');
+      if (filtered.length === 0) {
+        popularGrid.innerHTML = emptySlotHTML('مكان فارغ لإضافة هاتف') + emptySlotHTML('مكان فارغ لإضافة منتج');
+      } else {
+        popularGrid.innerHTML = filtered.map(p => `
+          <div class="product-card" style="cursor:pointer;" onclick="openPhonePage(products[${products.indexOf(p)}])">
+
+
+
+
+            <img class="product-img" src="${p.image}" alt="${p.name}" />
+            <div class="product-title">${p.name}</div>
+            <div class="product-sub">${p.subtitle || ''}</div>
+            <div class="product-bottom">
+              <span class="product-price">${p.price}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const flashGrid = document.getElementById('flashGrid');
+      if (flashSaleProducts.length === 0) {
+        flashGrid.innerHTML = emptySlotHTML('عرض سريع فارغ') + emptySlotHTML('عرض سريع فارغ');
+      } else {
+        flashGrid.innerHTML = flashSaleProducts.map(p => `
+          <div class="product-card">
+            ${p.discount ? `<span class="badge-sale">-${p.discount}</span>` : ''}
+            <img class="product-img" src="${p.image}" alt="${p.name}" />
+            <div class="product-title">${p.name}</div>
+            <div class="product-sub">${p.subtitle || ''}</div>
+            <div class="product-bottom">
+              <span class="product-price">${p.price}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    renderStore();
+  </script>
+  <!-- ====== صفحة تفاصيل الهاتف ومواصفاته ====== -->
+<style>
+  .phone-modal {
+    position: fixed;
+    inset: 0;
+    background: #111111;
+    z-index: 9999;
+    overflow-y: auto;
+    display: none;
+    direction: rtl;
+    font-family: inherit;
+    color: #ffffff;
+    padding-bottom: 90px;
+    animation: slideUpPhone 0.28s ease-out;
+  }
+  .phone-modal.active {
+    display: block;
+  }
+  @keyframes slideUpPhone {
+    from { transform: translateY(30px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+
+  /* الشريط العلوي */
+  .pm-header {
+    position: sticky;
+    top: 0;
+    background: rgba(17, 17, 17, 0.92);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid #262626;
+    z-index: 10;
+  }
+  .pm-back-btn {
+    background: #1f1f1f;
+    color: #ffffff;
+    border: 1px solid #333;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .pm-title-top {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffd000;
+  }
+
+  /* صورة الهاتف */
+  .pm-image-box {
+    background: #1b1b1b;
+    margin: 16px;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #2a2a2a;
+    min-height: 240px;
+  }
+  .pm-image-box img {
+    max-width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+  }
+
+  /* الاسم والسعر */
+  .pm-info {
+    padding: 0 16px;
+  }
+  .pm-name-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .pm-name {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0;
+  }
+  .pm-badge {
+    background: #ffd000;
+    color: #000000;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .pm-price {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffd000;
+    margin: 10px 0 16px;
+  }
+
+  /* شبكة أهم 4 مواصفات */
+  .pm-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 0 16px;
+    margin-bottom: 20px;
+  }
+  .pm-hl-card {
+    background: #1f1f1f;
+    border: 1px solid #2e2e2e;
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+  }
+  .pm-hl-label {
+    font-size: 12px;
+    color: #9e9e9e;
+    margin-bottom: 4px;
+  }
+  .pm-hl-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  /* جدول المواصفات الكامل */
+  .pm-specs {
+    margin: 0 16px;
+    background: #1a1a1a;
+    border-radius: 16px;
+    border: 1px solid #2a2a2a;
+    overflow: hidden;
+  }
+  .pm-specs-title {
+    font-size: 16px;
+    font-weight: 700;
+    padding: 14px 16px;
+    border-bottom: 1px solid #2a2a2a;
+    color: #ffd000;
+  }
+  .pm-spec-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid #252525;
+    font-size: 14px;
+    gap: 12px;
+  }
+  .pm-spec-row:last-child {
+    border-bottom: none;
+  }
+  .pm-spec-key {
+    color: #9e9e9e;
+    min-width: 90px;
+  }
+  .pm-spec-val {
+    color: #ffffff;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  /* الشريط السفلي للطلب */
+  .pm-bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #161616;
+    border-top: 1px solid #2a2a2a;
+    padding: 12px 16px;
+    display: flex;
+    gap: 10px;
+    z-index: 10000;
+  }
+  .pm-order-btn {
+    flex: 1;
+    background: #ffd000;
+    color: #000000;
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+</style>
+
+<div id="phoneModal" class="phone-modal">
+  <div class="pm-header">
+    <button class="pm-back-btn" onclick="closePhonePage()" aria-label="رجوع">→</button>
+    <div class="pm-title-top">تفاصيل الهاتف</div>
+    <div style="width:40px;"></div>
+  </div>
+
+  <div class="pm-image-box">
+    <img id="pmImage" src="" alt="صورة الهاتف" />
+  </div>
+
+  <div class="pm-info">
+    <div class="pm-name-row">
+      <h2 id="pmName" class="pm-name">اسم الهاتف</h2>
+      <span id="pmBadge" class="pm-badge">متوفر</span>
+    </div>
+    <div id="pmPrice" class="pm-price">0 دج</div>
+  </div>
+
+  <div class="pm-highlights">
+    <div class="pm-hl-card">
+      <div class="pm-hl-label">الشاشة</div>
+      <div id="pmScreenShort" class="pm-hl-value">-</div>
+    </div>
+    <div class="pm-hl-card">
+      <div class="pm-hl-label">المعالج</div>
+      <div id="pmCpuShort" class="pm-hl-value">-</div>
+    </div>
+    <div class="pm-hl-card">
+      <div class="pm-hl-label">البطارية</div>
+      <div id="pmBatteryShort" class="pm-hl-value">-</div>
+    </div>
+    <div class="pm-hl-card">
+      <div class="pm-hl-label">الكاميرا</div>
+      <div id="pmCamShort" class="pm-hl-value">-</div>
+    </div>
+  </div>
+
+  <div class="pm-specs">
+    <div class="pm-specs-title">المواصفات التقنية الكاملة</div>
+    <div id="pmSpecsList"></div>
+  </div>
+
+  <div class="pm-bottom-bar">
+    <button class="pm-order-btn" id="pmOrderBtn">اطلب الآن عبر واتساب</button>
+  </div>
+</div>
+
+<script>
+  function openPhonePage(phone) {
+    document.getElementById('pmImage').src = phone.image || '';
+    document.getElementById('pmName').textContent = phone.name || '';
+    document.getElementById('pmBadge').textContent = phone.badge || 'متوفر';
+    document.getElementById('pmPrice').textContent = phone.price || '';
+
+    document.getElementById('pmScreenShort').textContent = phone.screenShort || '-';
+    document.getElementById('pmCpuShort').textContent = phone.cpuShort || '-';
+    document.getElementById('pmBatteryShort').textContent = phone.batteryShort || '-';
+    document.getElementById('pmCamShort').textContent = phone.camShort || '-';
+
+    const list = document.getElementById('pmSpecsList');
+    list.innerHTML = '';
+    if (phone.specs) {
+      for (const [key, val] of Object.entries(phone.specs)) {
+        list.innerHTML += `
+          <div class="pm-spec-row">
+            <span class="pm-spec-key">${key}</span>
+            <span class="pm-spec-val">${val}</span>
+          </div>`;
+      }
+    }
+
+    document.getElementById('pmOrderBtn').onclick = () => {
+      const msg = encodeURIComponent(`مرحباً ZINOU PHONE، أريد طلب هاتف: ${phone.name} (${phone.price})`);
+      window.open(`https://wa.me/213XXXXXXXXX?text=${msg}`, '_blank');
+    };
+
+    document.getElementById('phoneModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePhonePage() {
+    document.getElementById('phoneModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+</script>
+<!-- ====== نهاية صفحة تفاصيل الهاتف ====== -->
+<!-- ====== نافذة التواصل والشكاوى ====== -->
+<style>
+  .contact-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(4px);
+    z-index: 10001;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    direction: rtl;
+  }
+  .contact-modal-overlay.active {
+    display: flex;
+  }
+  .contact-sheet {
+    background: #181818;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 22px 22px 0 0;
+    border-top: 2px solid #ffd000;
+    padding: 20px 18px 28px;
+    color: #ffffff;
+    animation: slideUpContact 0.25s ease-out;
+  }
+  @keyframes slideUpContact {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+  }
+  .cs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .cs-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffd000;
+    margin: 0;
+  }
+  .cs-close {
+    background: #2a2a2a;
+    color: #fff;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .cs-card {
+    background: #222222;
+    border: 1px solid #333333;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .cs-label {
+    font-size: 13px;
+    color: #9e9e9e;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .cs-btn-wa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background: #ffd000;
+    color: #000000;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 16px;
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .cs-phones {
+    display: flex;
+    gap: 10px;
+  }
+  .cs-btn-call {
+    flex: 1;
+    text-align: center;
+    background: #2c2c2c;
+    color: #ffd000;
+    border: 1px solid #444;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 11px 8px;
+    border-radius: 12px;
+    direction: ltr;
+  }
+</style>
+
+<div id="contactModal" class="contact-modal-overlay" onclick="if(event.target === this) closeContactModal()">
+  <div class="contact-sheet">
+    <div class="cs-header">
+      <h3 class="cs-title">تواصل معنا</h3>
+      <button class="cs-close" onclick="closeContactModal()" aria-label="إغلاق">×</button>
+    </div>
+
+    <div class="cs-card">
+      <span class="cs-label">الطلب عبر واتساب (Commande WhatsApp)</span>
+      <a class="cs-btn-wa" href="https://wa.me/213562974192" target="_blank" rel="noopener">
+        <span>0562974192</span>
+        <span>•</span>
+        <span>واتساب</span>
+      </a>
+    </div>
+
+    <div class="cs-card" style="margin-bottom:0;">
+      <span class="cs-label">الشكاوى والاستفسارات (Réclamation)</span>
+      <div class="cs-phones">
+        <a class="cs-btn-call" href="tel:0558878874">0558878874</a>
+        <a class="cs-btn-call" href="tel:0549208379">0549208379</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openContactModal() {
+    document.getElementById('contactModal').classList.add('active');
+  }
+  function closeContactModal() {
+    document.getElementById('contactModal').classList.remove('active');
+  }
+
+  // ربط زر "تواصل" في الشريط السفلي تلقائياً بالنافذة
+  document.addEventListener('DOMContentLoaded', () => {
+    const items = document.querySelectorAll('a, button, .nav-item, div');
+    for (const el of items) {
+      if (el.children.length <= 2 && el.textContent.trim() === 'تواصل') {
+        el.style.cursor = 'pointer';
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          openContactModal();
+        });
+      }
+    }
+  });
+</script>
+<!-- ====== نهاية نافذة التواصل ====== -->
+<!-- صفحة تفاصيل الهاتف الكاملة -->
+<div id="phoneFullPage" style="display:none; position:fixed; inset:0; background:#121212; color:#fff; z-index:9999; overflow-y:auto; padding-bottom:100px; font-family:inherit; direction:rtl;">
+  <!-- الشريط العلوي مع زر الرجوع -->
+  <div style="position:sticky; top:0; background:#1a1a1a; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #2a2a2a; z-index:10;">
+    <button onclick="closePhonePage()" style="background:#2a2a2a; color:#ffd000; border:none; border-radius:10px; padding:8px 14px; font-weight:700; cursor:pointer; font-size:14px;">
+      ← رجوع
+    </button>
+    <span id="ppHeaderTitle" style="font-weight:700; font-size:15px;">تفاصيل الهاتف</span>
+    <span style="width:60px;"></span>
+  </div>
+
+  <!-- محتوى الصفحة -->
+  <div style="padding:16px; max-width:600px; margin:0 auto;">
+    <div style="background:#1e1e1e; border-radius:18px; padding:20px; text-align:center; margin-bottom:16px; border:1px solid #2c2c2c;">
+      <img id="ppImage" src="" alt="" style="width:100%; max-height:260px; object-fit:contain;" />
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <h1 id="ppName" style="font-size:22px; margin:0;"></h1>
+      <span id="ppBadge" style="background:#ffd000; color:#000; padding:4px 10px; border-radius:8px; font-size:12px; font-weight:800;"></span>
+    </div>
+
+    <div id="ppPrice" style="font-size:24px; font-weight:900; color:#ffd000; margin-bottom:16px;"></div>
+
+    <!-- جدول المواصفات -->
+    <div style="background:#1e1e1e; border-radius:16px; padding:16px; border:1px solid #2c2c2c; margin-bottom:20px;">
+      <h3 style="margin:0 0 12px 0; font-size:16px; color:#ffd000;">المواصفات التقنية</h3>
+      <div id="ppSpecs" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+
+    <!-- أزرار الطلب والتواصل -->
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <a id="ppWhatsappBtn" href="#" target="_blank" style="background:#25D366; color:#000; text-align:center; padding:14px; border-radius:14px; font-weight:800; text-decoration:none; font-size:16px;">
+        💬 اطلب الآن عبر واتساب (0562974192)
+      </a>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <a href="tel:0558878874" style="background:#2a2a2a; color:#fff; text-align:center; padding:12px; border-radius:12px; text-decoration:none; font-weight:700; font-size:14px;">
+          📞 0558878874
+        </a>
+        <a href="tel:0549208379" style="background:#2a2a2a; color:#fff; text-align:center; padding:12px; border-radius:12px; text-decoration:none; font-weight:700; font-size:14px;">
+          📞 0549208379
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+</body>
+</html>
+
