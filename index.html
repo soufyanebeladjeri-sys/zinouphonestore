@@ -2151,7 +2151,9 @@ window.addCurrentPhoneToCart = function() {
 document.addEventListener('DOMContentLoaded', () => {
   // البحث عن جميع أزرار/روابط "عرض الكل" في الصفحة الرئيسية
   const allBtns = Array.from(document.querySelectorAll('a, button, span')).filter(
-    el => el.textContent.trim() === 'عرض الكل' && el.children.length === 0
+          el => el.textContent.trim() === 'عرض الكل' && !el.dataset.zpDone
+
+
   );
 
   // ==========================================
