@@ -801,18 +801,6 @@
   .phone-modal.active {
     display: block;
   } 
-    /* تحويل تفاصيل الهاتف إلى صفحة حقيقية مستقلة */
-  body.viewing-phone > *:not(#phoneModal):not(script):not(style) {
-    display: none !important;
-  }
-  .phone-modal.active {
-    position: relative !important;
-    min-height: 100vh;
-    width: 100%;
-    display: block;
-  }
-
-
 
   /* الشريط العلوي */
   .pm-header {
@@ -1150,8 +1138,7 @@
 <script>
   function openPhonePage(phone) {
         document.body.style.overflow = 'hidden';
-    history.pushState({ phoneOpen: true }, '', '#phone');
-        window.scrollTo(0, 0);
+
     document.body.classList.add('viewing-phone');
     
 
@@ -2644,18 +2631,6 @@ function zpSortByPrice(mode) {
     
 
   </style>
-
-  
-          <script>
-    window.addEventListener('popstate', function () {
-      const modal = document.getElementById('phoneModal');
-      if (modal && modal.classList.contains('active')) {
-        modal.classList.remove('active');
-        document.body.classList.remove('viewing-phone');
-        document.body.style.overflow = '';
-      }
-    });
-  </script>
 
 </body>
 </html>
