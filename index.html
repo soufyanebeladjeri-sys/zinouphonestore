@@ -1164,10 +1164,8 @@
       }
     }
 
-    document.getElementById('pmOrderBtn').onclick = () => {
-      const msg = encodeURIComponent(`مرحباً ZINOU PHONE، أريد طلب هاتف: ${phone.name} (${phone.price})`);
-      window.open(`https://wa.me/213XXXXXXXXX?text=${msg}`, '_blank');
-    };
+        document.getElementById('pmOrderBtn').onclick = orderViaWhatsApp;
+
 
     document.getElementById('phoneModal').classList.add('active');
     document.body.style.overflow = 'hidden';
@@ -1177,6 +1175,33 @@
     document.getElementById('phoneModal').classList.remove('active');
     document.body.style.overflow = '';
   }
+    function orderViaWhatsApp() {
+    // ضع رقم واتساب الخاص بك هنا بصيغة دولية بدون + أو أصفار في البداية (مثال للجزائر: 2135XXXXXXXX)
+    const phoneNumber = "213562974192";
+
+    // قراءة المعلومات المعروضة حالياً في صفحة الهاتف
+    const name = document.getElementById('pmName')?.innerText.trim() || '';
+    const price = document.getElementById('pmPrice')?.innerText.trim() || '';
+
+    // قراءة نسخة الرام/التخزين المختارة (المحددة بكلاس active)
+    const selectedVariantEl = document.querySelector('#phoneModal .variant-btn.active, #phoneModal .pm-variant.active, #phoneModal .selected');
+    const variant = selectedVariantEl ? selectedVariantEl.innerText.trim() : '';
+
+    // تجهيز نص الرسالة
+    let message = `مرحباً، أريد طلب الهاتف التالي:\n`;
+    message += `الهاتف: ${name}\n`;
+    if (variant) {
+      message += `النسخة: ${variant}\n`;
+    }
+    if (price) {
+      message += `السعر: ${price}\n`;
+    }
+
+    // فتح واتساب بالرسالة الجاهزة
+    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+  }
+
 </script>
 <!-- ====== نهاية صفحة تفاصيل الهاتف ====== -->
 <!-- ====== نافذة التواصل والشكاوى ====== -->
