@@ -1201,20 +1201,167 @@
     const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank');
   }
-  // تفعيل خانة البحث تلقائياً لجميع الهواتف
+    // قائمة نتائج البحث المنسدلة (بألوان متناسقة مع متجر ZinouPhone)
   (function () {
     const searchInput = document.querySelector('input[placeholder*="ابحث عن هاتف"]');
     if (!searchInput) return;
 
-    searchInput.addEventListener('input', function () {
-      const q = this.value.trim().toLowerCase();
-      const cards = document.querySelectorAll('.phone-card, .product-card, .card, [data-name]');
-      cards.forEach(card => {
-        const text = card.innerText.toLowerCase();
-        card.style.display = text.includes(q) ? '' : 'none';
+    // إضافة تنسيق CSS بألوان متجرك (الداكن + الأصفر الذهبي #facc15)
+    const style = document.createElement('style');
+    style.textContent = `
+      .zp-search-wrap { position: relative !important; }
+      .zp-search-dropdown {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        background: #141416;
+        border: 1px solid rgba(250, 204, 21, 0.25);
+        border-radius: 14px;
+        max-height: 360px;
+        overflow-y: auto;
+        z-index: 9999;
+        box-shadow: 0 14px 36px rgba(0,0,0,0.75);
+        display: none;
+        direction: rtl;
+      }
+      .zp-search-dropdown.active { display: block; }
+      .zp-search-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border-bottom: 1px solid #222226;
+        cursor: pointer;
+        transition: background 0.15s ease;
+      }
+      .zp-search-item:last-child { border-bottom: none; }
+      .zp-search-item:hover, .zp-search-item:active {
+        background: rgba(250, 204, 21, 0.12);
+      }
+      .zp-search-thumb {
+        width: 56px;
+        height: 56px;
+        border-radius: 10px;
+        background: #202024;
+        border: 1px solid #2a2a30;
+        object-fit: contain;
+        padding: 4px;
+        flex-shrink: 0;
+      }
+      .zp-search-info { flex: 1; min-width: 0; text-align: right; }
+      .zp-search-title {
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.4;
+        margin-bottom: 6px;
+      }
+      .zp-search-title u {
+        color: #facc15;
+        text-decoration: underline;
+        text-decoration-color: #facc15;
+        text-underline-offset: 3px;
+      }
+      .zp-search-price {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13.5px;
+      }
+      .zp-price-new { color: #facc15; font-weight: 700; }
+      .zp-price-old { color: #9ca3af; text-decoration: line-through; font-size: 12.5px; }
+      .zp-search-empty {
+        padding: 16px;
+        text-align: center;
+        color: #9ca3af;
+        font-size: 13px;
+      }
+    `;
+    document.head.appendChild(style);
+
+    // إنشاء حاوية القائمة ووضعها أسفل خانة البحث
+    const parent = searchInput.parentElement;
+    parent.classList.add('zp-search-wrap');
+    const dropdown = document.createElement('div');
+    dropdown.className = 'zp-search-dropdown';
+    parent.appendChild(dropdown);
+
+    // دالة تمييز الكلمة المبحوث عنها باللون الأصفر الذهبي
+    function highlight(text, q) {
+      if (!q) return text;
+      const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return text.replace(new RegExp(`(${escaped})`, 'gi'), '<u>$1</u>');
+    }
+
+    // قراءة البطاقات المعروضة في الصفحة
+    function renderResults() {
+      const q = searchInput.value.trim();
+      if (!q) {
+        dropdown.classList.remove('active');
+        dropdown.innerHTML = '';
+        return;
+      }
+
+      const cards = Array.from(document.querySelectorAll('.phone-card, .product-card, .card, [data-name]'));
+      const ql = q.toLowerCase();
+      const matches = cards.filter(card => card.innerText.toLowerCase().includes(ql));
+
+      if (matches.length === 0) {
+        dropdown.innerHTML = '<div class="zp-search-empty">لا توجد هواتف مطابقة للبحث</div>';
+        dropdown.classList.add('active');
+        return;
+      }
+
+      dropdown.innerHTML = '';
+      matches.slice(0, 10).forEach(card => {
+        const imgEl = card.querySelector('img');
+        const imgSrc = imgEl ? imgEl.src : '';
+
+        const titleEl = card.querySelector('h3, h4, .name, .title, .phone-name, .product-name');
+        const title = titleEl ? titleEl.innerText.trim() : card.innerText.split('\n')[0].trim();
+
+        const priceEl = card.querySelector('.price, .new-price, .current-price, .phone-price');
+        const oldPriceEl = card.querySelector('.old-price, del, s');
+        const price = priceEl ? priceEl.innerText.trim() : '';
+        const oldPrice = oldPriceEl ? oldPriceEl.innerText.trim() : '';
+
+        const item = document.createElement('div');
+        item.className = 'zp-search-item';
+        item.innerHTML = `
+          <img class="zp-search-thumb" src="${imgSrc}" alt="">
+          <div class="zp-search-info">
+            <div class="zp-search-title">${highlight(title, q)}</div>
+            <div class="zp-search-price">
+              ${price ? `<span class="zp-price-new">${price}</span>` : ''}
+              ${oldPrice ? `<span class="zp-price-old">${oldPrice}</span>` : ''}
+            </div>
+          </div>
+        `;
+
+        // عند الضغط على النتيجة، تفتح نفس صفحة الهاتف
+        item.addEventListener('click', () => {
+          dropdown.classList.remove('active');
+          card.click();
+        });
+
+        dropdown.appendChild(item);
       });
+
+      dropdown.classList.add('active');
+    }
+
+    searchInput.addEventListener('input', renderResults);
+    searchInput.addEventListener('focus', renderResults);
+
+    // إغلاق القائمة عند الضغط خارجها
+    document.addEventListener('click', (e) => {
+      if (!parent.contains(e.target)) {
+        dropdown.classList.remove('active');
+      }
     });
   })();
+
 
 </script>
 <!-- ====== نهاية صفحة تفاصيل الهاتف ====== -->
