@@ -1201,6 +1201,20 @@
     const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank');
   }
+  // تفعيل خانة البحث تلقائياً لجميع الهواتف
+  (function () {
+    const searchInput = document.querySelector('input[placeholder*="ابحث عن هاتف"]');
+    if (!searchInput) return;
+
+    searchInput.addEventListener('input', function () {
+      const q = this.value.trim().toLowerCase();
+      const cards = document.querySelectorAll('.phone-card, .product-card, .card, [data-name]');
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(q) ? '' : 'none';
+      });
+    });
+  })();
 
 </script>
 <!-- ====== نهاية صفحة تفاصيل الهاتف ====== -->
