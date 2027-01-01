@@ -800,7 +800,18 @@
   }
   .phone-modal.active {
     display: block;
+  } 
+    /* تحويل تفاصيل الهاتف إلى صفحة حقيقية مستقلة */
+  body.viewing-phone > *:not(#phoneModal):not(script):not(style) {
+    display: none !important;
   }
+  .phone-modal.active {
+    position: relative !important;
+    min-height: 100vh;
+    width: 100%;
+    display: block;
+  }
+
 
 
   /* الشريط العلوي */
@@ -1140,6 +1151,9 @@
   function openPhonePage(phone) {
         document.body.style.overflow = 'hidden';
     history.pushState({ phoneOpen: true }, '', '#phone');
+        window.scrollTo(0, 0);
+    document.body.classList.add('viewing-phone');
+    
 
     document.getElementById('pmImage').src = phone.image || '';
     document.getElementById('pmName').textContent = phone.name || '';
@@ -2635,7 +2649,17 @@ function zpSortByPrice(mode) {
     window.addEventListener('popstate', function () {
       const modal = document.getElementById('phoneModal');
       if (modal && modal.classList.contains('active')) {
+          <script>
+    window.addEventListener('popstate', function () {
+      const modal = document.getElementById('phoneModal');
+      if (modal && modal.classList.contains('active')) {
         modal.classList.remove('active');
+        document.body.classList.remove('viewing-phone');
+        document.body.style.overflow = '';
+      }
+    });
+  </script>
+
         document.body.style.overflow = '';
       }
     });
