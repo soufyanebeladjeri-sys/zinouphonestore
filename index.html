@@ -1201,44 +1201,7 @@
     const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank');
   }
-    // قائمة نتائج البحث المنسدلة (بألوان متناسقة مع متجر ZinouPhone)
-  (function () {
-    const searchInput = document.querySelector('input[placeholder*="ابحث عن هاتف"]');
-    if (!searchInput) return;
-
-    // إضافة تنسيق CSS بألوان متجرك (الداكن + الأصفر الذهبي #facc15)
-    const style = document.createElement('style');
-    style.textContent = `
-      .zp-search-wrap { position: relative !important; }
-      .zp-search-dropdown {
-        position: absolute;
-        top: calc(100% + 8px);
-        left: 0;
-        right: 0;
-        background: #141416;
-        border: 1px solid rgba(250, 204, 21, 0.25);
-        border-radius: 14px;
-        max-height: 360px;
-        overflow-y: auto;
-        z-index: 9999;
-        box-shadow: 0 14px 36px rgba(0,0,0,0.75);
-        display: none;
-        direction: rtl;
-      }
-      .zp-search-dropdown.active { display: block; }
-      .zp-search-item {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 12px 14px;
-        border-bottom: 1px solid #222226;
-        cursor: pointer;
-        transition: background 0.15s ease;
-      }
-      .zp-search-item:last-child { border-bottom: none; }
-      .zp-search-item:hover, .zp-search-item:active {
-        background: rgba(250, 204, 21, 0.12);
-      }
+    
   // قائمة نتائج البحث المنسدلة - تقرأ مباشرة من مصفوفة products
   (function () {
     const searchInput = document.querySelector('input[placeholder*="ابحث عن هاتف"]');
